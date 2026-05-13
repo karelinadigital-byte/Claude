@@ -1,0 +1,24 @@
+Rules
+One component — one file, named after the component: UserCard.tsx
+
+Barrel exports (index.ts) only at the feature level, not inside
+
+Props interface always before the component, not after
+
+export function, not export default function
+
+Styles
+SCSS Modules: UserCard.module.scss, class .container not .userCardContainer
+
+CSS-in-JS is prohibited
+
+Inline styles only for dynamic values (width/height from JS)
+
+Breakpoints: sm: 640px, md: 768px, lg: 1024px, xl: 1280px
+
+State
+Local state (useState) if used only within this component
+
+Zustand if state is needed across features
+
+TanStack Query for server state — no direct fetch in components

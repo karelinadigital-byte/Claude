@@ -1,0 +1,50 @@
+Zustand
+
+// features/cart/model/cart.store.ts
+interface CartStore {
+  items: CartItem[]
+  addItem: (product: Product, quantity: number) => void
+  removeItem: (productId: string) => void
+  clear: () => void
+}
+
+export const useCartStore = create<CartStore>((set) => ({
+  items: [],
+  addItem: (product, quantity) =>
+    set((state) => ({
+      items: [...state.items, { product, quantity }],
+    })),
+  removeItem: (productId) =>
+    set((state) => ({
+      items: state.items.filter((i) => i.product.id !== productId),
+    })),
+  clear: () => set({ items: [] }),
+}))
+
+
+Rules:
+
+Mutate state only via actions in the store, not directly via set in components
+
+Do not store server data in Zustand — that's what TanStack Query is for
+
+Use selectors for expensive computations: useCartStore((s) => s.items.length) not useCartStore().items.length
+
+URL state
+
+// Filters in URL — synchronization via useSearchParams
+export function useProductFilters() {
+  const [params, setParams] = useSearchParams()
+
+  const filters = {
+    category: params.get('category') ?? '',
+    minPrice: Number(params.get('minPrice') ?? 0),
+    maxPrice: Number(params.get('maxPrice') ?? Infinity),
+  }
+
+  const setFilter = (key: string, value: string) => {
+    setParams((prev) => { prev.set(key, value); return prev })
+  }
+
+  return { filters, setFilter }
+}

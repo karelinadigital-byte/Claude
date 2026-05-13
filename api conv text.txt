@@ -1,0 +1,22 @@
+Never return data: null on error nor error on success.
+
+Endpoint Naming
+RESTful: GET /products, POST /products, GET /products/:id, PATCH /products/:id
+
+Verb only for non‑CRUD: POST /products/:id/publish
+
+Always kebab‑case: /product-categories, not /productCategories
+
+Validation
+All input data is validated using Zod schemas
+
+Schemas live in src/schemas/ alongside the corresponding router
+
+400 Bad Request if validation fails
+
+Authorization
+JWT in Authorization: Bearer <token> header
+
+requireAuth middleware on all protected routes
+
+requireRole('admin') for admin endpoints

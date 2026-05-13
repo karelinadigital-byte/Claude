@@ -1,0 +1,21 @@
+Framework: Vitest + React Testing Library.
+Mocking: vi.mock() for modules, msw for API requests.
+
+What to test
+Required:
+
+Hooks with business logic (useProductFilters, useCartActions)
+
+Components with conditional rendering and complex interactions
+
+Utilities and data transformations in shared/lib/
+
+API routes with different status codes
+
+Not required:
+
+Simple presentational components without logic
+
+Prisma models (test via integration tests)
+
+Third-party libraries

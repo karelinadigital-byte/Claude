@@ -1,0 +1,10 @@
+Database rules
+All queries via Prisma Client — no raw SQL without a strong reason
+
+Transactions for operations that touch multiple tables
+
+findUnique rather than findFirst where a unique constraint exists — faster and safer
+
+Pagination via skip/take, not cursor (product does not require real-time)
+
+Soft delete via deletedAt DateTime? — not delete()
